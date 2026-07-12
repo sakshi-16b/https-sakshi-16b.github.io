@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakshi Bekellu | Python & Data Enthusiast</title>
+  <meta name="description" content="Portfolio of Sakshi Bekellu, a Python & Data Enthusiast from Pune with experience in Python, SQL, Power BI, and full-stack academic projects.">
+  <style>
+    :root {
+      --bg-color: #f5f7fb;
+      --card-bg: #ffffff;
+      --text-color: #1d1f27;
+      --muted-text: #555b6d;
+      --accent: #009688; /* teal accent */
+      --accent-light: #e0f2f1;
+      --border-color: #dde1f0;
+      --shadow-soft: 0 10px 25px rgba(15, 23, 42, 0.06);
+      --radius-card: 12px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      background: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Layout */
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(245, 247, 251, 0.92);
+      border-bottom: 1px solid rgba(221, 225, 240, 0.9);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+    }
+
+    .nav-left span {
+      display: inline-block;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .nav-left .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-right: 0.4rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      color: var(--muted-text);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 3rem 0 2rem;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--muted-text);
+      max-width: 32rem;
+    }
+
+    .hero-meta {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: var(--muted-text);
+    }
+
+    .hero-actions {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1.4rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-outline {
+      border-color: var(--border-color);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--muted-text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-side-card {
+      background: linear-gradient(135deg, #ffffff, #e0f2f1);
+      border-radius: var(--radius-card);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(221, 225, 240, 0.9);
+    }
+
+    .hero-side-card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-side-card ul {
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--muted-text);
+    }
+
+    .hero-side-card li::before {
+      content: "▹";
+      color: var(--accent);
+      margin-right: 0.4rem;
+    }
+
+    /* Sections */
+
+    section {
+      padding: 2.5rem 0 0.5rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted-text);
+      margin-bottom: 1.3rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.6rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-color);
+      padding: 1.2rem 1.3rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .tag {
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-light);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .muted {
+      color: var(--muted-text);
+      font-size: 0.9rem;
+    }
+
+    /* Lists */
+
+    ul {
+      padding-left: 1.1rem;
+    }
+
+    li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* Footer */
+
+    footer {
+      margin-top: 3rem;
+      padding: 1.5rem 0 1.8rem;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      color: var(--muted-text);
+      text-align: center;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 2rem;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 1rem 1.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="nav-left">
+        <span><span class="dot"></span>SAKSHI BEKELLU</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div>
+          <div class="pill">
+            <span class="pill-dot"></span>
+            Python &amp; Data Enthusiast
+          </div>
+          <h1>Hi, I’m <span>Sakshi</span> Bekellu</h1>
+          <p class="hero-subtitle">
+            Computer Science graduate from Pune with hands-on experience in Python, SQL,
+            and data visualization, focused on turning raw data into clear, actionable
+            insights for better decision-making.
+          </p>
+          <p class="hero-meta">
+            Pune, Maharashtra, India · Open to roles in Python development, data analytics,
+            and fresher software engineering.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-outline">Get in touch</a>
+          </div>
+        </div>
+
+        <aside class="hero-side-card">
+          <h2>Quick snapshot</h2>
+          <ul>
+            <li>B.Sc Computer Science (2025) with 71%.</li>
+            <li>Python Developer Intern at Imperative Business Ventures Ltd.</li>
+            <li>Experience with Power BI, SQL, Excel, and Tableau.</li>
+            <li>Built a full-stack Stationery Management System as an academic project.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About</h2>
+        <p class="section-subtitle">
+          A brief introduction to who I am, how I work, and what I’m looking for.
+        </p>
+        <div class="card">
+          <p>
+            I am a motivated Computer Science graduate based in Pune, Maharashtra, with a
+            strong foundation in programming and data analytics. I enjoy working with
+            Python, SQL, and business intelligence tools to simplify complex data and
+            present it in a way that supports better decision-making.
+          </p>
+          <br />
+          <p>
+            During my Python Developer internship at Imperative Business Ventures Limited,
+            I worked with large business datasets, automated reporting workflows, and
+            built interactive dashboards that helped teams monitor key performance
+            indicators. This experience strengthened both my technical and analytical
+            skills.
+          </p>
+          <br />
+          <p>
+            I am currently expanding my expertise in Java and continuously improving my
+            communication and problem-solving abilities. I am eager to contribute to a
+            growth-oriented technical team where I can apply my skills in software
+            development and data analytics to solve real-world problems.
+          </p>
+          <br />
+          <p class="muted">
+            I’m particularly interested in opportunities as a Python developer, data
+            analyst, or fresher software engineer.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <p class="section-subtitle">
+          A snapshot of the technologies and tools I work with.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Programming Languages</h3>
+            <p class="muted">
+              I use these to build scripts, backend logic, and basic web applications.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">C</span>
+              <span class="tag">C++</span>
+              <span class="tag">HTML</span>
+              <span class="tag">Java (Basic)</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Data &amp; Databases</h3>
+            <p class="muted">
+              Tools and platforms I use for data cleaning, exploration, and visualization.
+            </p>
+            <div class="tag-list">
+              <span class="tag">SQL</span>
+              <span class="tag">Excel</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">Tableau</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Full-Stack &amp; Web Basics</h3>
+            <p class="muted">
+              Technologies used in my academic full-stack project and basic web work.
+            </p>
+            <div class="tag-list">
+              <span class="tag">PHP</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Soft Skills</h3>
+            <p class="muted">
+              Key strengths that support my technical work and collaboration.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Analytical thinking</span>
+              <span class="tag">Problem-solving</span>
+              <span class="tag">Technical communication</span>
+              <span class="tag">Teamwork</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="container">
+        <h2 class="section-title">Experience</h2>
+        <p class="section-subtitle">
+          Hands-on industry experience applying Python and data skills.
+        </p>
+        <div class="card">
+          <h3>Python Developer Intern</h3>
+          <p class="muted">
+            Imperative Business Ventures Limited · Pune · April 2025 – July 2025
+          </p>
+          <ul>
+            <li>
+              Analyzed large business datasets using Python and SQL to provide insights
+              that supported critical business decisions.
+            </li>
+            <li>
+              Automated reporting workflows with Excel and Python scripts, reducing manual
+              effort and minimizing errors.
+            </li>
+            <li>
+              Designed and deployed interactive Power BI dashboards to monitor key
+              performance indicators and operational trends.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-subtitle">
+          Academic and personal work showcasing my skills in development and data.
+        </p>
+        <div class="card">
+          <h3>Stationery Management System</h3>
+          <p class="muted">Full-stack Academic Project</p>
+          <p>
+            Developed a full-stack stationery management system with separate user and
+            admin modules to handle inventory and order management for a stationery
+            business.
+          </p>
+          <br />
+          <ul>
+            <li>
+              Built an interactive user dashboard for browsing products, placing orders,
+              and processing UPI payments.
+            </li>
+            <li>
+              Implemented an admin panel for product tracking, automated invoicing, and
+              low-stock alerts via Email/SMS.
+            </li>
+            <li>
+              Designed and optimized MySQL database schemas to handle product, order,
+              and user data.
+            </li>
+          </ul>
+          <br />
+          <p class="muted">
+            Tech stack: PHP, MySQL, HTML, CSS, JavaScript
+          </p>
+          <!-- Optional links: replace # with your actual URLs -->
+          <!--
+          <p>
+            <a href="#" target="_blank">View code on GitHub</a> ·
+            <a href="#" target="_blank">Live demo</a>
+          </p>
+          -->
+        </div>
+
+        <!-- You can duplicate this card structure for future data projects, e.g., Power BI dashboard or Python EDA -->
+      </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="education">
+      <div class="container">
+        <h2 class="section-title">Education &amp; Certifications</h2>
+        <p class="section-subtitle">
+          Academic background and certifications that support my technical journey.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Education</h3>
+            <ul>
+              <li>
+                <strong>Bachelor of Science (Computer Science)</strong><br />
+                Abeda Inamdar Senior College, Pune · 2025 · Grade: 71%
+              </li>
+              <li>
+                <strong>Higher Secondary Education (12th)</strong><br />
+                Maharashtra State Board · 2022 · Grade: 54%
+              </li>
+              <li>
+                <strong>Secondary Education (10th)</strong><br />
+                Maharashtra State Board · 2020 · Grade: 74%
+              </li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Certifications</h3>
+            <ul>
+              <li>
+                <strong>Data Analyst – NIIT Foundation (2025)</strong><br />
+                Data cleaning, analysis, and visualization using SQL, Python, Excel, and
+                Power BI.
+              </li>
+              <li>
+                <strong>Data Fundamentals – IBM (2023)</strong><br />
+                Understanding of data structures, data lifecycle, and ethical use of data.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-subtitle">
+          Feel free to reach out for opportunities, collaborations, or just a quick chat.
+        </p>
+        <div class="card">
+          <p>
+            <strong>Email:</strong>
+            <a href="mailto:sakshbekellu28@gmail.com">sakshbekellu28@gmail.com</a>
+          </p>
+          <p>
+            <strong>Location:</strong> Pune, Maharashtra, India
+          </p>
+          <!-- Add your real profiles when ready -->
+          <p>
+            <strong>LinkedIn:</strong>
+            <span class="muted">Add your LinkedIn profile link here</span>
+          </p>
+          <p>
+            <strong>GitHub:</strong>
+            <span class="muted">Add your GitHub profile link here</span>
+          </p>
+          <br />
+          <p class="muted">
+            I’m open to Python developer, data analyst, and fresher software engineer
+            roles.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Sakshi Bekellu · Built with HTML &amp; CSS · Hosted on GitHub Pages
+    </div>
+  </footer>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
